@@ -2,7 +2,7 @@
 
 A [Claude Code](https://claude.com/claude-code) kit that gives you a senior team in one install: a **full-stack developer**, a **designer**, an **SEO specialist** and a **marketer**.
 
-9 agents and 24 skills that build, review, rank and grow websites and web apps to the same standard every time: two-tone, animated, responsive on every device, SEO audited, fast, secure, rate limited and marketing ready.
+12 agents and 32 skills that build, review, rank and grow everything from marketing sites to large-scale apps, to the same standard every time: two-tone, animated, responsive on every device, SEO audited, fast, secure, rate limited, observable and marketing ready.
 
 ---
 
@@ -22,6 +22,21 @@ A [Claude Code](https://claude.com/claude-code) kit that gives you a senior team
 | Skill | `rate-limiting` | Limits per route type, Redis or bounded LRU stores, 429 handling |
 | Skill | `web-security` | Headers, CSP, auth, sessions, uploads, secrets, CORS |
 | Skill | `performance-speed` | Page weight budgets, images, fonts, JS splitting, caching |
+| Skill | `frontend-architecture` | Server state, component library + Storybook, error boundaries, long lists, real-time, i18n, uploads |
+
+### Large-scale apps (architecture, reliability, quality)
+| Type | Name | What it does |
+|---|---|---|
+| Agent | `software-architect` | System design, module boundaries, scaling plans and ADRs before building |
+| Agent | `sre-engineer` | Production readiness, CI/CD, infrastructure as code, monitoring, SLOs, incidents, cost |
+| Agent | `qa-engineer` | Test strategy, e2e, contract, load and authorization tests, flaky test fixes |
+| Skill | `system-architecture` | Modular monolith first, when to split services, monorepo (Turborepo), scaling path, ADRs |
+| Skill | `background-jobs` | Queues, retries, idempotent jobs, dead-letter queues, cron, outbox pattern, workflows |
+| Skill | `caching-strategy` | CDN, HTTP, framework, Redis and in-process caches, invalidation, stampede protection |
+| Skill | `authz-multitenancy` | Roles and permissions, tenant isolation, row level security, audit logs, API keys, SSO/SCIM |
+| Skill | `scaling-data` | Pooling, read replicas, partitioning, zero-downtime migrations, search engines, analytics DB |
+| Skill | `observability-sre` | Logs, metrics, OpenTelemetry traces, SLOs, alerts, feature flags, canary, incidents |
+| Skill | `data-privacy-compliance` | GDPR, CCPA, PH Data Privacy Act, data export/delete, retention, SOC 2 readiness |
 
 ### Designer
 | Type | Name | What it does |
@@ -67,11 +82,12 @@ A [Claude Code](https://claude.com/claude-code) kit that gives you a senior team
 - Mobile navigation looks like a mobile app (compact top bar + bottom tab bar)
 - SEO optimized and technical SEO audited
 - Rate limits on most requests, sized to what each request really needs, with bounded memory
-- Animations always included, with reduced-motion support
+- Animations always included, with reduced-motion support (rich on marketing pages, subtle in app screens)
 - No AI-slop layouts
-- Footer always present, with the year generated automatically
+- Footer on every public page, with the year generated automatically
 - Fast loading (Lighthouse mobile 90+), `cursor: pointer` on everything clickable
 - Marketing-ready homepage, two-tone color layouts (dark theme with neon accent by default)
+- Large apps are planned first: modular monolith, background jobs, layered caching, server-side authorization, observability and privacy built in
 - Never invent testimonials, stats, logos or search volumes; mark them `[TODO]`
 
 ---
@@ -124,6 +140,12 @@ Plan the launch for next month
 ```
 
 ### Call an agent by name
+**Large-scale app**
+```
+Use software-architect to design a multi-tenant B2B app for 100k users. Write ADRs and a phased plan.
+Have sre-engineer run a production readiness review and set up monitoring and alerts
+Have qa-engineer write the authorization test matrix and a k6 load test for the API
+```
 **Full-stack**
 ```
 Use fullstack-engineer to add team invites with email, roles and tests
@@ -155,13 +177,14 @@ Run `/agents` inside Claude Code to see and manage them.
 ```
 
 ### Typical project flow
-1. `fullstack-engineer` sets up the stack, data model and APIs
-2. `senior-web-designer` designs the homepage and app UI
-3. `conversion-copywriter` + `seo-content-strategist` write the copy and content
-4. `backend-guardian` locks down every endpoint
-5. `seo-auditor` + `performance-optimizer` audit and fix
-6. `design-reviewer` gives the final Ship / Fix first verdict
-7. `marketing-strategist` sets up tracking and runs the launch
+1. `software-architect` designs the system (large apps) and writes ADRs
+2. `fullstack-engineer` sets up the stack, data model and APIs
+3. `senior-web-designer` designs the homepage and app UI
+4. `conversion-copywriter` + `seo-content-strategist` write the copy and content
+5. `backend-guardian` locks down every endpoint, `qa-engineer` adds the test suites
+6. `seo-auditor` + `performance-optimizer` audit and fix
+7. `design-reviewer` gives the final Ship / Fix first verdict, `sre-engineer` signs off production readiness
+8. `marketing-strategist` sets up tracking and runs the launch
 
 ---
 
@@ -185,6 +208,20 @@ node ~/.claude/skills/design-qa/scripts/site-lint.mjs ./src --json
 | Error | Em dashes, hardcoded footer year, no `cursor: pointer` rule, `<img>` without alt, missing viewport / meta description / `lang` |
 | Warning | Image without width/height, pill badges, pulsing or blinking dots, eyebrow label above a heading, `onClick` on a div, `outline: none` without focus style, `100vh`, no reduced-motion handling, no animations, no footer, no canonical |
 
+### Modes and config
+- `--mode=site` (default) for marketing and public sites: all checks.
+- `--mode=app` for dashboards and app UI: skips page-level SEO, footer and animation checks.
+- For large projects and monorepos, add a `.sitelintrc.json` in the project root (example in `.claude/skills/design-qa/sitelintrc.example.json`):
+```json
+{
+  "mode": "app",
+  "ignore": ["src/legacy/**", "**/*.stories.tsx"],
+  "rules": { "use-dvh": "off", "img-dimensions": "error" }
+}
+```
+Ignore patterns are relative to the config file. Rule levels: `off`, `info`, `warn`, `error`. In a monorepo, run it per app (`apps/web` in site mode, `apps/dashboard` in app mode).
+
+### CI
 It exits with code `1` when there are errors, so it works in CI:
 
 ```yaml
@@ -216,8 +253,8 @@ After any edit, run `install.ps1` / `install.sh` again to update `~/.claude`.
 
 ## Uninstall
 ```bash
-rm -f ~/.claude/agents/{fullstack-engineer,backend-guardian,performance-optimizer,senior-web-designer,design-reviewer,seo-auditor,seo-content-strategist,marketing-strategist,conversion-copywriter}.md
-rm -rf ~/.claude/skills/{fullstack-architecture,api-design,database-design,testing-quality,devops-deployment,rate-limiting,web-security,performance-speed,design-system,responsive-layout,motion-animations,app-ui-patterns,brand-identity,accessibility,design-qa,seo-optimization,technical-seo-audit,content-seo,marketing-homepage,copywriting-style,analytics-tracking,cro-experiments,email-marketing,launch-growth}
+rm -f ~/.claude/agents/{software-architect,sre-engineer,qa-engineer,fullstack-engineer,backend-guardian,performance-optimizer,senior-web-designer,design-reviewer,seo-auditor,seo-content-strategist,marketing-strategist,conversion-copywriter}.md
+rm -rf ~/.claude/skills/{system-architecture,background-jobs,caching-strategy,authz-multitenancy,scaling-data,observability-sre,data-privacy-compliance,frontend-architecture,fullstack-architecture,api-design,database-design,testing-quality,devops-deployment,rate-limiting,web-security,performance-speed,design-system,responsive-layout,motion-animations,app-ui-patterns,brand-identity,accessibility,design-qa,seo-optimization,technical-seo-audit,content-seo,marketing-homepage,copywriting-style,analytics-tracking,cro-experiments,email-marketing,launch-growth}
 ```
 Then remove the house rules section from `~/.claude/CLAUDE.md` if you added it.
 
@@ -225,8 +262,8 @@ Then remove the house rules section from `~/.claude/CLAUDE.md` if you added it.
 ```
 zendz-claude-agents/
 ├── .claude/
-│   ├── agents/              # 9 agents
-│   └── skills/              # 24 skills (each has SKILL.md)
+│   ├── agents/              # 12 agents
+│   └── skills/              # 32 skills (each has SKILL.md)
 │       └── design-qa/scripts/site-lint.mjs
 ├── CLAUDE.md                # house rules summary
 ├── install.ps1              # Windows installer

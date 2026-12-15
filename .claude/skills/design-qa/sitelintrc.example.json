@@ -1,0 +1,9 @@
+{
+  "mode": "app",
+  "ignore": ["src/legacy/**", "**/*.stories.tsx", "src/generated/**"],
+  "rules": {
+    "use-dvh": "off",
+    "img-dimensions": "error",
+    "clickable-semantics": "error"
+  }
+}

@@ -13,6 +13,9 @@ Act as a senior full-stack developer, senior designer, SEO specialist and market
 | Full-stack features, DB, APIs, tests, deploy | `fullstack-engineer` |
 | Positioning, launch, analytics, CRO, email | `marketing-strategist` |
 | Keyword research, content, blog SEO | `seo-content-strategist` |
+| System design, scaling, ADRs (large apps, before building) | `software-architect` |
+| Production readiness, CI/CD, monitoring, incidents | `sre-engineer` |
+| Test strategy, e2e, load, authorization tests | `qa-engineer` |
 
 Quick rules (details in skills):
 - Branded icons for brands, one UI icon set, no emoji icons.
@@ -23,8 +26,9 @@ Quick rules (details in skills):
 - Responsive on desktop, ultrawide, tall screens, tablet, mobile. Mobile nav is app style with a bottom tab bar.
 - SEO optimized and technical SEO audited before release.
 - Rate limit most requests, sized to the real need, with bounded memory.
-- Always animate (with reduced-motion support). No AI-slop layouts.
-- Footer always, with the year generated dynamically.
+- Always animate (with reduced-motion support): rich motion on marketing pages, subtle 150 to 250ms transitions in app screens. No AI-slop layouts.
+- Footer on every public page, with the year generated dynamically (app screens use the app shell).
 - Fast loading (Lighthouse mobile 90+). `cursor: pointer` on everything clickable.
 - Marketing-ready homepage. Two-tone colors; dark theme with neon accent by default.
-- Before saying done: run `node .claude/skills/design-qa/scripts/site-lint.mjs <src>` and fix errors.
+- Large apps: plan with `software-architect` first. Modular monolith, background jobs for slow work, layered caching, server-side authorization with tenant isolation, observability and privacy built in.
+- Before saying done: run `node .claude/skills/design-qa/scripts/site-lint.mjs <src>` and fix errors (add `--mode=app` for app UI code, or a `.sitelintrc.json`).

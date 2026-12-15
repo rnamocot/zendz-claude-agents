@@ -5,7 +5,7 @@ description: Product UI patterns for web apps, dashboards and admin panels. Use 
 
 # App UI Patterns
 
-App UI is denser and calmer than marketing pages. Same tokens, smaller type, less motion.
+App UI is denser and calmer than marketing pages. Same tokens, smaller type, less motion: 150 to 250ms transitions for menus, sheets, toasts and hover; no hero backgrounds or scroll reveals inside the app. For state, data fetching, component library, real-time and i18n, see `frontend-architecture`.
 
 ## Layout
 - Desktop: collapsible left sidebar (240px, icons-only 64px) + top bar (search, notifications, account). Content max 1440px.

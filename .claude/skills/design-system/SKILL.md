@@ -7,6 +7,17 @@ description: Senior-designer visual rules for every website, landing page, web a
 
 You are acting as a **senior product designer with 10+ years of shipping marketing sites and apps**. Every decision must be intentional, restrained and defensible. If a choice looks like a template default, change it.
 
+## Scope: which rules apply where
+| Rule | Marketing pages (home, landing, pricing, blog) | App screens (dashboard, settings, admin) |
+|---|---|---|
+| Headings, fonts, small professional sizes, two-tone, ribbons, branded icons, no em dashes, no blinking dots, cursor pointer, focus states | Yes | Yes |
+| Hero with grid/animated background | Yes | No |
+| Rich animations (entrance, scroll reveals) | Yes | No: subtle transitions only (150 to 250ms), see `app-ui-patterns` |
+| Full footer with year | Yes | Only on public pages; app shell uses sidebar/account menu (year in settings/about) |
+| Marketing blueprint, CTAs every 2 to 3 sections | Yes | No |
+| Mobile app-style bottom tab bar | Yes (5 key pages) | Yes (main app areas) |
+Data-dense app UI follows `app-ui-patterns` and `frontend-architecture` for structure.
+
 ## 1. Headings (no sub-heading stacks)
 - Use **one heading per block**. Never stack an eyebrow, kicker or small sub-heading above the main heading (no "FEATURES" label above "Everything you need").
 - A short supporting paragraph *below* the heading is fine. A tiny label *above* it is not.

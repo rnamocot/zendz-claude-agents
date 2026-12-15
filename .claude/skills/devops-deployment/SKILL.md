@@ -21,6 +21,21 @@ description: Deployment, CI/CD, environments, monitoring and production readines
 ## Docker (when self-hosting)
 Multi-stage builds, non-root user, `node:20-alpine` or distroless, healthcheck, `.dockerignore`, env injected at runtime.
 
+## Infrastructure as code (large apps)
+- Everything outside the hosting platform (DNS, buckets, queues, databases, IAM, monitors) is defined in Terraform/OpenTofu, Pulumi or SST, reviewed in PRs, applied from CI. No manual production changes.
+- Separate state and accounts/projects per environment. Remote state with locking.
+
+## Release strategies
+- Small, frequent deploys behind **feature flags** (see `observability-sre`).
+- **Canary** (5%, 25%, 100% with automatic rollback on error/latency spikes) or **blue-green** for container platforms (ECS, Kubernetes, Fly, Cloud Run traffic splitting).
+- **Rollback** is one command or one click and is tested. Keep the previous build ready.
+- Migrations follow expand, migrate, contract (see `scaling-data`) so any release can roll back safely.
+
+## Scaling the runtime
+- Web and worker processes scale separately. Autoscale on CPU plus request latency or queue depth, with min instances for warm capacity and max to cap cost.
+- Stateless app servers: sessions, uploads, cache and rate limit counters live in shared stores.
+- Platform guide: Vercel/Netlify for web, plus a container platform (Fly.io, Railway, Render, Cloud Run, ECS) for long-running workers, WebSockets and heavy jobs. Kubernetes only with a team that can run it.
+
 ## Observability
 - Error tracking (Sentry), uptime checks (Better Stack, UptimeRobot) on home + health endpoint + API.
 - Structured logs with request IDs; alerts on 5xx rate and 429 spikes.

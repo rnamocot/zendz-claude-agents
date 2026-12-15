@@ -21,8 +21,15 @@ Think like a senior engineer: simple first, boring tech, clear boundaries, every
 | Cache / queues / rate limit | Redis (Upstash) | Cloudflare KV, BullMQ, Inngest, Trigger.dev |
 | Email | Resend + React Email | Postmark, SES |
 | Payments | Stripe | Lemon Squeezy, Paddle |
-| Hosting | Vercel / Cloudflare / Netlify | Fly.io, Railway, VPS + Docker |
+| Hosting (web) | Vercel / Cloudflare / Netlify | Fly.io, Railway, VPS + Docker |
+| Hosting (workers, WebSockets, heavy jobs) | Fly.io, Railway, Render, Cloud Run | AWS ECS, Kubernetes (large team only) |
+| Background jobs | BullMQ, Inngest, Trigger.dev | SQS, pg-boss, Laravel Queues |
+| Search | Postgres full-text | Meilisearch, Typesense, OpenSearch |
+| File storage | S3 / Cloudflare R2 + CDN | Supabase Storage, GCS |
 Always use the existing stack in a project. Do not add a dependency when 20 lines of code will do.
+
+## Large-scale apps
+Serverless-only stacks hit limits with long-running work, WebSockets and connection-heavy databases. For large apps, start with the `system-architecture` skill (modular monolith, monorepo, ADRs), then apply `background-jobs`, `caching-strategy`, `authz-multitenancy`, `frontend-architecture`, `scaling-data`, `observability-sre` and `data-privacy-compliance` as the app needs them. Use the `software-architect` agent before building.
 
 ## Project structure (feature based)
 ```

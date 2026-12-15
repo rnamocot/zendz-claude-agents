@@ -12,7 +12,17 @@ Run this before declaring any web task finished.
 node .claude/skills/design-qa/scripts/site-lint.mjs <project-src-dir>
 ```
 (When installed globally use `~/.claude/skills/design-qa/scripts/site-lint.mjs`.)
-It flags: em dashes, hardcoded footer years, missing `cursor: pointer` base rule, `<img>` without alt/width/height, missing viewport/description/canonical/lang, `outline: none` without focus style, pill badges, pulse/blink status dots, `100vh`, eyebrow-above-heading stacks. Fix every error; justify or fix warnings.
+It flags: em dashes, hardcoded footer years, missing `cursor: pointer` base rule, `<img>` without alt/width/height, missing viewport/description/canonical/lang, `outline: none` with no `:focus-visible` anywhere, pill badges, pulse/blink status dots (skeleton loaders are allowed), `100vh` without a dvh fallback, eyebrow-above-heading stacks. Fix every error; justify or fix warnings.
+
+**Modes**
+- `--mode=site` (default): marketing/public sites. All checks, including meta description, canonical, footer and animations.
+- `--mode=app`: app UI codebases. Skips page-level SEO, footer and animation checks that do not apply to dashboards.
+
+**Config** (large projects): copy `sitelintrc.example.json` (next to this file) to `.sitelintrc.json` in the project root.
+```json
+{ "mode": "app", "ignore": ["src/legacy/**", "**/*.stories.tsx"], "rules": { "use-dvh": "off", "img-dimensions": "error" } }
+```
+Ignore patterns are relative to the config file's folder. Rule levels: `off`, `info`, `warn`, `error`. In a monorepo, run once per app (`apps/web` in site mode, `apps/dashboard` in app mode), each with its own config.
 
 ## 2. Manual checklist
 **Design**
