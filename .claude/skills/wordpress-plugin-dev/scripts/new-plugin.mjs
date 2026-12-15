@@ -31,7 +31,8 @@ const vendor = opt('vendor', 'webtarsier');
 const vendorNs = opt('vendor-ns', vendor === 'webtarsier' ? 'WebTarsier' : null);
 const studly = (s) => s.replace(/[^a-zA-Z0-9]+/g, ' ').trim().split(' ').map((w) => w[0].toUpperCase() + w.slice(1)).join('');
 const namespace = opt('namespace', `${vendorNs ?? studly(vendor)}\\${studly(slug.replace(new RegExp(`^${vendor}-`), ''))}`).replace(/\\\\/g, '\\');
-const prefix = opt('prefix', slug.split('-').map((w) => w[0]).join('').toLowerCase());
+const initials = slug.split('-').map((w) => w[0]).join('').toLowerCase();
+const prefix = opt('prefix', (initials.length >= 3 ? initials : slug.replace(/-/g, '_')).replace(/^[^a-z]+/, '').slice(0, 20));
 const out = resolve(opt('out', `./${slug}`));
 
 // Validate
