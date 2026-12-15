@@ -2,7 +2,7 @@
 
 A [Claude Code](https://claude.com/claude-code) kit that gives you a senior team in one install: a **full-stack developer**, a **designer**, an **SEO specialist** and a **marketer**.
 
-12 agents and 32 skills that build, review, rank and grow everything from marketing sites to large-scale apps, to the same standard every time: two-tone, animated, responsive on every device, SEO audited, fast, secure, rate limited, observable and marketing ready.
+14 agents and 38 skills that build, review, rank and grow everything from marketing sites and WordPress plugins to large-scale apps, to the same standard every time: two-tone, animated, responsive on every device, SEO audited, fast, secure, rate limited, observable and marketing ready.
 
 ---
 
@@ -51,6 +51,18 @@ A [Claude Code](https://claude.com/claude-code) kit that gives you a senior team
 | Skill | `accessibility` | WCAG 2.2 AA: keyboard, focus, contrast, forms, dialogs |
 | Skill | `design-qa` | Pre-ship checklist + `site-lint.mjs` automated rule checker |
 
+### WordPress plugin developer (free + Pro)
+| Type | Name | What it does |
+|---|---|---|
+| Agent | `wordpress-plugin-engineer` | Builds free and Pro plugins: CF7 add-ons, security, caching, WooCommerce, gateways, calculators, leads, APIs, MCP connectors |
+| Agent | `wp-plugin-reviewer` | Security and WordPress.org guidelines review with a Ship / Fix first verdict |
+| Skill | `wordpress-plugin-dev` | Plugin architecture, lifecycle, data, admin UI, blocks, Free vs Pro with Freemius, plugin-type notes + **starter template and scaffold script** |
+| Skill | `wordpress-security` | Capabilities, nonces, sanitize, escape, prepared SQL, REST permissions, files, rate limiting |
+| Skill | `woocommerce-dev` | HPOS and block checkout compatibility, payment gateways (classic + blocks), add-ons, webhooks |
+| Skill | `wp-plugin-testing` | PHPCS, PHPStan, PHPUnit with wp-env, Playwright, Plugin Check, PHP/WP/Woo matrix |
+| Skill | `wp-plugin-release` | WordPress.org guidelines (no trialware), readme.txt, assets, Freemius free/Pro deploy, release checklist |
+| Skill | `plugin-marketplace-site` | Plugin shop site on WordPress: product pages, Free vs Pro table, pricing, Playground demos, docs, account |
+
 ### SEO specialist
 | Type | Name | What it does |
 |---|---|---|
@@ -87,6 +99,7 @@ A [Claude Code](https://claude.com/claude-code) kit that gives you a senior team
 - Footer on every public page, with the year generated automatically
 - Fast loading (Lighthouse mobile 90+), `cursor: pointer` on everything clickable
 - Marketing-ready homepage, two-tone color layouts (dark theme with neon accent by default)
+- WordPress plugins are secure on every entry point, ship a fully working free version and keep Pro code out of it
 - Large apps are planned first: modular monolith, background jobs, layered caching, server-side authorization, observability and privacy built in
 - Never invent testimonials, stats, logos or search volumes; mark them `[TODO]`
 
@@ -146,6 +159,12 @@ Use software-architect to design a multi-tenant B2B app for 100k users. Write AD
 Have sre-engineer run a production readiness review and set up monitoring and alerts
 Have qa-engineer write the authorization test matrix and a k6 load test for the API
 ```
+**WordPress plugins**
+```
+Use wordpress-plugin-engineer to scaffold "WebTarsier Leads for Contact Form 7" and plan the Free vs Pro features
+Use wordpress-plugin-engineer to build a PayMongo payment gateway for WooCommerce with block checkout support
+Have wp-plugin-reviewer review the plugin before I submit it to WordPress.org
+```
 **Full-stack**
 ```
 Use fullstack-engineer to add team invites with email, roles and tests
@@ -187,6 +206,20 @@ Run `/agents` inside Claude Code to see and manage them.
 8. `marketing-strategist` sets up tracking and runs the launch
 
 ---
+
+## WordPress plugin starter
+
+Create a new plugin that already passes PHPCS (WordPress Coding Standards) and PHPStan:
+```bash
+node ~/.claude/skills/wordpress-plugin-dev/scripts/new-plugin.mjs --name "WebTarsier CF7 Leads" \
+  --slug webtarsier-cf7-leads --namespace "WebTarsier\\CF7Leads" --prefix wtcf7l
+cd webtarsier-cf7-leads
+composer install && npm install
+npx wp-env start      # local WordPress at http://localhost:8888 (needs Docker)
+npm run test:php      # PHPUnit inside wp-env
+composer phpcs && composer phpstan
+```
+Includes: PSR-4 bootstrap, settings page, REST routes with nonce + validation + rate limit, custom table, uninstall cleanup (multisite aware), Freemius loader for Pro, PHPUnit tests, `readme.txt`, CI (PHP 7.4 to 8.4 matrix + Plugin Check) and a release workflow.
 
 ## Lint script
 
@@ -253,8 +286,8 @@ After any edit, run `install.ps1` / `install.sh` again to update `~/.claude`.
 
 ## Uninstall
 ```bash
-rm -f ~/.claude/agents/{software-architect,sre-engineer,qa-engineer,fullstack-engineer,backend-guardian,performance-optimizer,senior-web-designer,design-reviewer,seo-auditor,seo-content-strategist,marketing-strategist,conversion-copywriter}.md
-rm -rf ~/.claude/skills/{system-architecture,background-jobs,caching-strategy,authz-multitenancy,scaling-data,observability-sre,data-privacy-compliance,frontend-architecture,fullstack-architecture,api-design,database-design,testing-quality,devops-deployment,rate-limiting,web-security,performance-speed,design-system,responsive-layout,motion-animations,app-ui-patterns,brand-identity,accessibility,design-qa,seo-optimization,technical-seo-audit,content-seo,marketing-homepage,copywriting-style,analytics-tracking,cro-experiments,email-marketing,launch-growth}
+rm -f ~/.claude/agents/{wordpress-plugin-engineer,wp-plugin-reviewer,software-architect,sre-engineer,qa-engineer,fullstack-engineer,backend-guardian,performance-optimizer,senior-web-designer,design-reviewer,seo-auditor,seo-content-strategist,marketing-strategist,conversion-copywriter}.md
+rm -rf ~/.claude/skills/{wordpress-plugin-dev,wordpress-security,woocommerce-dev,wp-plugin-testing,wp-plugin-release,plugin-marketplace-site,system-architecture,background-jobs,caching-strategy,authz-multitenancy,scaling-data,observability-sre,data-privacy-compliance,frontend-architecture,fullstack-architecture,api-design,database-design,testing-quality,devops-deployment,rate-limiting,web-security,performance-speed,design-system,responsive-layout,motion-animations,app-ui-patterns,brand-identity,accessibility,design-qa,seo-optimization,technical-seo-audit,content-seo,marketing-homepage,copywriting-style,analytics-tracking,cro-experiments,email-marketing,launch-growth}
 ```
 Then remove the house rules section from `~/.claude/CLAUDE.md` if you added it.
 
@@ -262,9 +295,12 @@ Then remove the house rules section from `~/.claude/CLAUDE.md` if you added it.
 ```
 zendz-claude-agents/
 ├── .claude/
-│   ├── agents/              # 12 agents
-│   └── skills/              # 32 skills (each has SKILL.md)
-│       └── design-qa/scripts/site-lint.mjs
+│   ├── agents/              # 14 agents
+│   └── skills/              # 38 skills (each has SKILL.md)
+│       ├── design-qa/scripts/site-lint.mjs
+│       └── wordpress-plugin-dev/
+│           ├── scripts/new-plugin.mjs
+│           └── template/    # WordPress plugin starter
 ├── CLAUDE.md                # house rules summary
 ├── install.ps1              # Windows installer
 ├── install.sh               # macOS / Linux installer

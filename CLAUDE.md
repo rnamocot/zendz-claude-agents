@@ -16,6 +16,8 @@ Act as a senior full-stack developer, senior designer, SEO specialist and market
 | System design, scaling, ADRs (large apps, before building) | `software-architect` |
 | Production readiness, CI/CD, monitoring, incidents | `sre-engineer` |
 | Test strategy, e2e, load, authorization tests | `qa-engineer` |
+| WordPress plugins (free + Pro), CF7, WooCommerce, gateways, MCP | `wordpress-plugin-engineer` |
+| Plugin security and WordPress.org review before release | `wp-plugin-reviewer` |
 
 Quick rules (details in skills):
 - Branded icons for brands, one UI icon set, no emoji icons.
@@ -30,5 +32,6 @@ Quick rules (details in skills):
 - Footer on every public page, with the year generated dynamically (app screens use the app shell).
 - Fast loading (Lighthouse mobile 90+). `cursor: pointer` on everything clickable.
 - Marketing-ready homepage. Two-tone colors; dark theme with neon accent by default.
+- WordPress plugins: start from the starter template, follow `wordpress-security` on every entry point, Pro code only in Freemius `__premium_only` code, free version fully functional (no trialware), review with `wp-plugin-reviewer` before release.
 - Large apps: plan with `software-architect` first. Modular monolith, background jobs for slow work, layered caching, server-side authorization with tenant isolation, observability and privacy built in.
 - Before saying done: run `node .claude/skills/design-qa/scripts/site-lint.mjs <src>` and fix errors (add `--mode=app` for app UI code, or a `.sitelintrc.json`).

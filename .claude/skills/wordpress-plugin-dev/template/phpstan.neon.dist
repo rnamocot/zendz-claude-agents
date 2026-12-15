@@ -1,0 +1,8 @@
+parameters:
+  level: 5
+  paths:
+    - __PLUGIN_SLUG__.php
+    - uninstall.php
+    - src
+  excludePaths:
+    - src/Support/freemius.php
